@@ -1230,7 +1230,8 @@ async function loadGallery() {
         // Populate Slides
         track.innerHTML = currentGallery.map((img, idx) => `
           <div class="gallery-slide" data-index="${idx}">
-            <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(img.caption || 'Wedding Photo')}" loading="${idx === 0 ? 'eager' : 'lazy'}" />
+            <div class="gallery-slide-bg" style="background-image: url('${escapeHtml(img.imageUrl)}');"></div>
+            <img class="gallery-slide-img" src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(img.caption || 'Wedding Photo')}" loading="${idx === 0 ? 'eager' : 'lazy'}" />
             <div class="gallery-caption-bar">
               <p class="gallery-caption-title">${escapeHtml(img.caption || 'Pre-Wedding Memories')}</p>
             </div>
