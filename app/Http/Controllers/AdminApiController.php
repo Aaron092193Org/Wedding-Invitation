@@ -549,7 +549,7 @@ class AdminApiController extends Controller
         $item = GalleryItem::create([
             'ImageUrl' => $imageUrl,
             'ThumbnailUrl' => $request->input('thumbnailUrl'),
-            'Caption' => $request->input('caption', 'Wedding moment'),
+            'Caption' => trim($request->input('caption', '')),
             'Category' => $request->input('category', 'General'),
             'DisplayOrder' => $maxOrder + 1,
             'IsActive' => filter_var($request->input('isActive', true), FILTER_VALIDATE_BOOLEAN),
@@ -584,7 +584,7 @@ class AdminApiController extends Controller
 
         $item = GalleryItem::create([
             'ImageUrl' => $relativeUrl,
-            'Caption' => trim($request->input('caption', 'Wedding moment')),
+            'Caption' => trim($request->input('caption', '')),
             'DisplayOrder' => $maxOrder + 1,
             'IsActive' => true,
             'CreatedDate' => now(),

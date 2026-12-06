@@ -70,14 +70,20 @@ function applyThemeAndConfig(cfg) {
     if (cfg.storyPhoto1) {
         const p1 = document.getElementById('story-photo-1');
         if (p1) p1.src = cfg.storyPhoto1;
+        const bg1 = document.getElementById('story-photo-bg-1');
+        if (bg1) bg1.style.backgroundImage = `url('${cfg.storyPhoto1}')`;
     }
     if (cfg.storyPhoto2) {
         const p2 = document.getElementById('story-photo-2');
         if (p2) p2.src = cfg.storyPhoto2;
+        const bg2 = document.getElementById('story-photo-bg-2');
+        if (bg2) bg2.style.backgroundImage = `url('${cfg.storyPhoto2}')`;
     }
     if (cfg.storyPhoto3) {
         const p3 = document.getElementById('story-photo-3');
         if (p3) p3.src = cfg.storyPhoto3;
+        const bg3 = document.getElementById('story-photo-bg-3');
+        if (bg3) bg3.style.backgroundImage = `url('${cfg.storyPhoto3}')`;
     }
 
     // 4. Details
@@ -1227,16 +1233,26 @@ async function loadGallery() {
         const counter = document.getElementById('gallery-counter');
         if (!track) return;
 
-        // Populate Slides
-        track.innerHTML = currentGallery.map((img, idx) => `
-          <div class="gallery-slide" data-index="${idx}">
-            <div class="gallery-slide-bg" style="background-image: url('${escapeHtml(img.imageUrl)}');"></div>
-            <img class="gallery-slide-img" src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(img.caption || 'Wedding Photo')}" loading="${idx === 0 ? 'eager' : 'lazy'}" />
-            <div class="gallery-caption-bar">
-              <p class="gallery-caption-title">${escapeHtml(img.caption || 'Pre-Wedding Memories')}</p>
-            </div>
-          </div>
-        `).join('');
+        // Populate Slides (only show caption bar if a custom caption is provided)
+        track.innerHTML = currentGallery.map((img, idx) => {
+            const rawCaption = (img.caption || '').trim();
+            const hasCaption = rawCaption.length > 0 && 
+                rawCaption.toLowerCase() !== 'pre-wedding memories' && 
+                rawCaption.toLowerCase() !== 'wedding moment';
+
+            const captionHtml = hasCaption ? `
+              <div class="gallery-caption-bar">
+                <p class="gallery-caption-title">${escapeHtml(rawCaption)}</p>
+              </div>` : '';
+
+            return `
+              <div class="gallery-slide" data-index="${idx}">
+                <div class="gallery-slide-bg" style="background-image: url('${escapeHtml(img.imageUrl)}');"></div>
+                <img class="gallery-slide-img" src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(hasCaption ? rawCaption : 'Wedding Photo')}" loading="${idx === 0 ? 'eager' : 'lazy'}" />
+                ${captionHtml}
+              </div>
+            `;
+        }).join('');
 
         // Populate Dots
         if (dotsContainer) {
@@ -1498,7 +1514,14 @@ function updateLightboxContent() {
     const img = document.getElementById('lightbox-img');
     const caption = document.getElementById('lightbox-caption');
     if (img) img.src = item.imageUrl;
-    if (caption) caption.textContent = item.caption || '';
+    const rawCaption = (item.caption || '').trim();
+    const hasCaption = rawCaption.length > 0 && 
+        rawCaption.toLowerCase() !== 'pre-wedding memories' && 
+        rawCaption.toLowerCase() !== 'wedding moment';
+    if (caption) {
+        caption.textContent = hasCaption ? rawCaption : '';
+        caption.style.display = hasCaption ? 'block' : 'none';
+    }
 }
 
 // 8. Load FAQs
