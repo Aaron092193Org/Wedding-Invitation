@@ -1248,7 +1248,7 @@ async function loadGallery() {
             return `
               <div class="gallery-slide" data-index="${idx}">
                 <div class="gallery-slide-bg" style="background-image: url('${escapeHtml(img.imageUrl)}');"></div>
-                <img class="gallery-slide-img" src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(hasCaption ? rawCaption : 'Wedding Photo')}" loading="${idx === 0 ? 'eager' : 'lazy'}" />
+                <img class="gallery-slide-img" src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(hasCaption ? rawCaption : 'Wedding Photo')}" loading="${idx === 0 ? 'eager' : 'lazy'}" style="width:100% !important;height:100% !important;max-width:100% !important;max-height:100% !important;object-fit:contain !important;display:block !important;" />
                 ${captionHtml}
               </div>
             `;
