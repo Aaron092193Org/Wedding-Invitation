@@ -36,7 +36,7 @@
       <span id="login-error-msg">Invalid credentials.</span>
     </div>
 
-    <form id="admin-login-form" class="space-y-5">
+    <form id="admin-login-form" class="space-y-5" autocomplete="off">
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5" for="login-username">
           Username
@@ -45,7 +45,7 @@
           <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
             <i class="fas fa-user text-sm"></i>
           </span>
-          <input type="text" id="login-username" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-rose-800 focus:border-transparent outline-none transition text-sm text-stone-800" placeholder="admin" value="admin" />
+          <input type="text" id="login-username" name="admin_username" required autocomplete="off" class="w-full pl-10 pr-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-rose-800 focus:border-transparent outline-none transition text-sm text-stone-800" placeholder="Username" />
         </div>
       </div>
 
@@ -57,7 +57,7 @@
           <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
             <i class="fas fa-key text-sm"></i>
           </span>
-          <input type="password" id="login-password" required class="w-full pl-10 pr-10 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-rose-800 focus:border-transparent outline-none transition text-sm text-stone-800" placeholder="••••••••••••" value="WeddingAdmin2026!" />
+          <input type="password" id="login-password" name="admin_password" required autocomplete="new-password" class="w-full pl-10 pr-10 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-rose-800 focus:border-transparent outline-none transition text-sm text-stone-800" placeholder="Password" />
           <button type="button" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-stone-600" onclick="togglePasswordVisibility()">
             <i class="fas fa-eye text-sm" id="toggle-pwd-icon"></i>
           </button>
@@ -71,16 +71,22 @@
     </form>
 
     <div class="mt-8 pt-6 border-t border-stone-100 text-center text-xs text-stone-500">
-      <p class="mb-2">Default demo credentials:</p>
-      <code class="px-2 py-1 bg-stone-100 rounded text-stone-700 font-mono">admin / WeddingAdmin2026!</code>
-      <div class="mt-4">
-        <a href="/" class="text-stone-600 hover:text-stone-900 underline">← Return to Wedding Website</a>
-      </div>
+      <a href="/" class="text-stone-600 hover:text-stone-900 underline transition inline-flex items-center gap-1.5">
+        <i class="fas fa-arrow-left text-[10px]"></i>
+        <span>Return to Wedding Website</span>
+      </a>
     </div>
   </div>
 
   <script src="/js/admin.js"></script>
   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const u = document.getElementById('login-username');
+      const p = document.getElementById('login-password');
+      if (u) u.value = '';
+      if (p) p.value = '';
+    });
+
     function togglePasswordVisibility() {
       const pwd = document.getElementById('login-password');
       const icon = document.getElementById('toggle-pwd-icon');
